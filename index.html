@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A1626">
+  <title>Table AI · 投标智能体 Compare Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/tableai.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="sidebar-mark">T</div>
+          <div>
+            <div class="sidebar-brand">Table AI</div>
+            <div class="sidebar-sub">Bid Intelligence</div>
+          </div>
+        </div>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">工作台</div>
+        <a class="nav-item active" href="#overview"><span class="nav-dot"></span> 总览</a>
+        <a class="nav-item" href="#repos"><span class="nav-dot"></span> 开源对比</a>
+        <a class="nav-item" href="#matrix"><span class="nav-dot"></span> 能力矩阵</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">本地实例</div>
+        <a class="nav-item" href="http://127.0.0.1:5173" target="_blank" rel="noopener"><span class="nav-dot"></span> OpenBidKit</a>
+        <a class="nav-item" href="http://localhost:8082" target="_blank" rel="noopener"><span class="nav-dot"></span> JSB</a>
+        <a class="nav-item" href="http://localhost:8501" target="_blank" rel="noopener"><span class="nav-dot"></span> bid-agent</a>
+        <a class="nav-item" href="http://127.0.0.1:8001/docs" target="_blank" rel="noopener"><span class="nav-dot"></span> Bid_Agent API</a>
+        <a class="nav-item" href="http://127.0.0.1:8800/docs" target="_blank" rel="noopener"><span class="nav-dot"></span> BidMaster-Pro</a>
+      </div>
+      <div class="sidebar-footer">
+        A Member of the Table AI Alliance<br>
+        寰宇深蓝 · 日晷暗金 · 本地 compare 工作区
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <span class="kicker">Procurement Intelligence</span>
+        <span class="topbar-title">中国投标智能体 · Compare Hub</span>
+        <button type="button" class="btn btn-ghost" id="refreshBtn">刷新状态</button>
+        <a class="btn btn-primary" href="https://github.com/fengurt/tableai_designaha" target="_blank" rel="noopener">设计规范</a>
+      </header>
+
+      <main class="page-content">
+        <section class="hero" id="overview">
+          <h1>开源投标智能体横向评测</h1>
+          <p>Table AI 统一入口：一键跳转本地运行的五套招投标 Agent / 工具栈，对比解析深度、生成能力与部署成本。</p>
+        </section>
+
+        <div class="stats">
+          <div class="stat"><div class="stat-val" id="statRepos">5</div><div class="stat-label">已克隆仓库</div></div>
+          <div class="stat"><div class="stat-val" id="statUp">—</div><div class="stat-label">服务在线</div></div>
+          <div class="stat"><div class="stat-val">1.2k</div><div class="stat-label">最高 Star (OpenBidKit)</div></div>
+          <div class="stat"><div class="stat-val">3</div><div class="stat-label">桌面 / Web UI</div></div>
+        </div>
+
+        <section id="repos">
+          <div class="section-title">本地运行实例</div>
+          <div class="card-grid" id="repoCards"></div>
+        </section>
+
+        <section id="matrix">
+          <div class="section-title">能力矩阵</div>
+          <div class="compare-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>维度</th>
+                  <th>OpenBidKit</th>
+                  <th>Bid_Agent</th>
+                  <th>JSB</th>
+                  <th>bid-agent</th>
+                  <th>BidMaster-Pro</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>成熟度</td><td>最高 · 有 Release</td><td>活跃开发</td><td>三阶段闭环</td><td>分析 Demo</td><td>企业级</td></tr>
+                <tr><td>标书生成</td><td>强</td><td>规划中 / 部分 API</td><td>强（技术标）</td><td>弱</td><td>强（四阶段）</td></tr>
+                <tr><td>招标解析</td><td>内置</td><td>核心（RAG + MinerU）</td><td>结构化 docparse</td><td>CSV 数据</td><td>OCR + RAG</td></tr>
+                <tr><td>合规 / 查重</td><td>废标项 + 查重</td><td>审查 Agent</td><td>bid_reviewer</td><td>法规检索</td><td>21 项规则</td></tr>
+                <tr><td>部署</td><td>Electron</td><td>FastAPI + Electron</td><td>NiceGUI</td><td>Streamlit</td><td>Docker 全栈</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="footer-note">
+          工作目录：<code>jin_bid01/compare/</code> · Bid_Agent 后端默认 <code>:8001</code>（避开 SurrealDB :8000）· BidMaster-Pro API <code>:8800</code>
+        </p>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const REPOS = [
+      {
+        id: 'openbidkit',
+        name: 'OpenBidKit 易标',
+        github: 'FB208/OpenBidKit_Yibiao',
+        stars: '1.2k',
+        tier: 'Desktop',
+        desc: '开箱即用 Electron 客户端：技术方案、查重、废标检查、知识库。',
+        tags: ['Electron', 'React', 'RAG'],
+        url: 'http://127.0.0.1:5173',
+        health: 'http://127.0.0.1:5173',
+        primary: true,
+      },
+      {
+        id: 'jsb',
+        name: 'JSB 建筑招投标',
+        github: '956162762-create/JSB',
+        stars: '—',
+        tier: 'Web UI',
+        desc: '信息提取 → 技术标编制 → 标书检查三阶段，NiceGUI 三面板。',
+        tags: ['NiceGUI', 'Chroma', 'DeepSeek'],
+        url: 'http://localhost:8082',
+        health: 'http://localhost:8082',
+      },
+      {
+        id: 'bid-agent-streamlit',
+        name: 'bid-agent 标讯分析',
+        github: 'jlee623725-ctrl/bid-agent',
+        stars: '—',
+        tier: 'Analysis',
+        desc: '多 Agent：标讯分析、企业画像、法规咨询，Streamlit + SQLite。',
+        tags: ['Streamlit', 'DeepSeek', 'TF-IDF'],
+        url: 'http://localhost:8501',
+        health: 'http://localhost:8501',
+      },
+      {
+        id: 'bid-agent-yuyu',
+        name: 'Bid_Agent 投标智能体',
+        github: 'Yuyu1623/Bid_Agent',
+        stars: '30',
+        tier: 'Desktop + API',
+        desc: '招标文件深度解析、结构化抽取、Chroma 向量检索，Electron 桌面前端。',
+        tags: ['FastAPI', 'bge RAG', 'Electron'],
+        url: 'http://127.0.0.1:8001/docs',
+        health: 'http://127.0.0.1:8001/health',
+      },
+      {
+        id: 'bidmaster',
+        name: 'BidMaster-Pro',
+        github: 'guangshu100/BidMaster-Pro',
+        stars: '61',
+        tier: 'Platform',
+        desc: '全流程智能招投标：解读、生成、检查、排版，Docker 微服务架构。',
+        tags: ['Docker', 'Celery', 'PostgreSQL'],
+        url: 'http://127.0.0.1:8800/docs',
+        health: 'http://127.0.0.1:8800/docs',
+      },
+    ];
+
+    function renderCards() {
+      const grid = document.getElementById('repoCards');
+      grid.innerHTML = REPOS.map((r) => `
+        <article class="card" data-id="${r.id}">
+          <div class="card-head">
+            <div>
+              <div class="card-title">${r.name}</div>
+              <div class="card-meta">${r.github} · ★ ${r.stars}</div>
+            </div>
+            <span class="badge ${r.primary ? 'badge-gold' : 'badge-navy'}">${r.tier}</span>
+          </div>
+          <p class="card-desc">${r.desc}</p>
+          <div class="card-tags">${r.tags.map((t) => `<span class="tag">${t}</span>`).join('')}</div>
+          <div class="status checking" data-health="${r.health}">检测中…</div>
+          <div class="card-actions">
+            <a href="${r.url}" target="_blank" rel="noopener" class="primary">打开</a>
+            <a href="https://github.com/${r.github}" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function checkHealth(url) {
+      try {
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 4000);
+        const res = await fetch(url, { mode: 'no-cors', signal: ctrl.signal });
+        clearTimeout(t);
+        return res.type === 'opaque' || res.ok;
+      } catch {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4000);
+          await fetch(url, { signal: ctrl.signal });
+          clearTimeout(t);
+          return true;
+        } catch {
+          return false;
+        }
+      }
+    }
+
+    async function refreshStatus() {
+      const statuses = document.querySelectorAll('[data-health]');
+      let up = 0;
+      await Promise.all([...statuses].map(async (el) => {
+        el.className = 'status checking';
+        el.textContent = '检测中…';
+        const ok = await checkHealth(el.dataset.health);
+        el.className = 'status ' + (ok ? 'up' : 'down');
+        el.textContent = ok ? '在线' : '离线';
+        if (ok) up += 1;
+      }));
+      document.getElementById('statUp').textContent = up + '/' + REPOS.length;
+    }
+
+    renderCards();
+    refreshStatus();
+    document.getElementById('refreshBtn').addEventListener('click', refreshStatus);
+  </script>
+</body>
+</html>
